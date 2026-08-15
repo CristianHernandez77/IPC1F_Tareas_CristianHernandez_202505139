@@ -23,113 +23,147 @@ public class IPC1F_Tareas_CristianHernandez_202505139 {
     
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        int[] numeros = null; // Arreglo unidimensional
+        int[] numeros = null;      // Arreglo unidimensional
+        int[][] matriz = null;     // Arreglo bidimensional
         
         System.out.println("=================================================");
         System.out.println("   " + NOMBRE_PROGRAMA);
         System.out.println("=================================================\n");
         
-        // Ingresar números en el arreglo
-        numeros = ingresarYValidarNumeros(scanner);
+        // Probar ingreso de matriz
+        matriz = ingresarYValidarMatriz(scanner);
         
-        // Procesar el arreglo y mostrar estadísticas
-        if (numeros != null) {
-            procesarArregloUnidimensional(numeros);
+        // Probar procesamiento de matriz
+        if (matriz != null) {
+            procesarMatrizBidimensional(matriz);
         }
         
         scanner.close();
     }
     
     /**
-     * Método para ingresar y validar números para el arreglo unidimensional
+     * Método para ingresar y validar una matriz (arreglo bidimensional)
      * @param scanner Objeto Scanner para entrada de datos
-     * @return Arreglo de números validados
+     * @return Matriz de números validados
      */
-    public static int[] ingresarYValidarNumeros(Scanner scanner) {
-        System.out.println("\n---------- INGRESO DE NÚMEROS ----------");
+    public static int[][] ingresarYValidarMatriz(Scanner scanner) {
+        System.out.println("\n---------- INGRESO DE MATRIZ ----------");
         
-        // Validar tamaño del arreglo
-        int tamaño = 0;
-        boolean tamañoValido = false;
+        // Validar número de filas
+        int filas = 0;
+        boolean filasValidas = false;
         do {
-            System.out.print("¿Cuántos números desea ingresar? (1-20): ");
+            System.out.print("¿Número de filas? (1-6): ");
             String entrada = scanner.nextLine().trim();
             
             try {
-                tamaño = Integer.parseInt(entrada);
-                if (tamaño >= 1 && tamaño <= 20) {
-                    tamañoValido = true;
+                filas = Integer.parseInt(entrada);
+                if (filas >= 1 && filas <= 6) {
+                    filasValidas = true;
                 } else {
-                    System.out.println("   >>> Error: El tamaño debe ser entre 1 y 20. <<<");
+                    System.out.println("   >>> Error: Las filas deben ser entre 1 y 6. <<<");
                 }
             } catch (NumberFormatException e) {
                 System.out.println("   >>> Error: Debe ingresar un número entero válido. <<<");
             }
-        } while (!tamañoValido);
+        } while (!filasValidas);
         
-        int[] numeros = new int[tamaño];
-        contadorNumeros = 0;
-        sumaTotal = 0.0;
+        // Validar número de columnas
+        int columnas = 0;
+        boolean columnasValidas = false;
+        do {
+            System.out.print("¿Número de columnas? (1-6): ");
+            String entrada = scanner.nextLine().trim();
+            
+            try {
+                columnas = Integer.parseInt(entrada);
+                if (columnas >= 1 && columnas <= 6) {
+                    columnasValidas = true;
+                } else {
+                    System.out.println("   >>> Error: Las columnas deben ser entre 1 y 6. <<<");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("   >>> Error: Debe ingresar un número entero válido. <<<");
+            }
+        } while (!columnasValidas);
         
-        // Ingresar cada número con validación
-        for (int i = 0; i < tamaño; i++) {
-            System.out.println("\nNúmero " + (i + 1) + " de " + tamaño + ":");
-            int numero = validarNumero(scanner, "   Ingrese un número (1-100): ", 1, 100);
-            numeros[i] = numero;
-            contadorNumeros++;
-            sumaTotal += numero;
+        int[][] matriz = new int[filas][columnas];
+        
+        // Llenar la matriz con números validados
+        System.out.println("\nIngrese los valores de la matriz (1-50):");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.print("   Matriz[" + i + "][" + j + "] = ");
+                int valor = validarNumero(scanner, "   Ingrese valor (1-50): ", 1, 50);
+                matriz[i][j] = valor;
+            }
+            System.out.println();
         }
         
-        System.out.println("\n*** " + tamaño + " números ingresados correctamente ***\n");
-        return numeros;
+        System.out.println("*** Matriz de " + filas + "x" + columnas + " ingresada correctamente ***\n");
+        return matriz;
     }
     
     /**
-     * Procesa el arreglo unidimensional y muestra sus estadísticas
-     * @param arreglo Arreglo de números a procesar
+     * Procesa la matriz bidimensional y muestra su contenido y cálculos
+     * @param matriz Matriz a procesar
      */
-    public static void procesarArregloUnidimensional(int[] arreglo) {
-        if (arreglo == null || arreglo.length == 0) {
-            System.out.println("\n*** El arreglo está vacío ***\n");
+    public static void procesarMatrizBidimensional(int[][] matriz) {
+        if (matriz == null || matriz.length == 0) {
+            System.out.println("\n*** La matriz está vacía ***\n");
             return;
         }
         
-        System.out.println("\n---------- ESTADÍSTICAS DEL ARREGLO 1D ----------");
+        System.out.println("\n---------- MATRIZ BIDIMENSIONAL ----------");
         
-        // Calcular máximo, mínimo y promedio
-        int maximo = arreglo[0];
-        int minimo = arreglo[0];
-        double suma = 0;
+        int filas = matriz.length;
+        int columnas = matriz[0].length;
+        int sumaTotalMatriz = 0;
+        int[] sumaPorFila = new int[filas];
         
-        for (int i = 0; i < arreglo.length; i++) {
-            suma += arreglo[i];
-            if (arreglo[i] > maximo) {
-                maximo = arreglo[i];
+        // Calcular sumas y mostrar la matriz
+        System.out.println("\nContenido de la matriz:");
+        System.out.print("        ");
+        for (int j = 0; j < columnas; j++) {
+            System.out.printf("Col %-2d ", j);
+        }
+        System.out.println("   Suma Fila");
+        System.out.println("        " + "-".repeat(columnas * 8 + 12));
+        
+        for (int i = 0; i < filas; i++) {
+            System.out.printf("Fila %-2d | ", i);
+            int sumaFila = 0;
+            for (int j = 0; j < columnas; j++) {
+                System.out.printf("%-6d ", matriz[i][j]);
+                sumaFila += matriz[i][j];
+                sumaTotalMatriz += matriz[i][j];
             }
-            if (arreglo[i] < minimo) {
-                minimo = arreglo[i];
-            }
+            sumaPorFila[i] = sumaFila;
+            System.out.printf("| %-6d\n", sumaFila);
         }
         
-        double promedio = suma / arreglo.length;
+        System.out.println("        " + "-".repeat(columnas * 8 + 12));
         
-        // Mostrar resultados
-        System.out.println("Números ingresados: " + arreglo.length);
-        System.out.println("Valor máximo: " + maximo);
-        System.out.println("Valor mínimo: " + minimo);
-        System.out.println("Suma total: " + (int)suma);
-        System.out.printf("Promedio: %.2f\n", promedio);
-        
-        // Mostrar el arreglo completo
-        System.out.println("\nContenido del arreglo:");
-        System.out.print("[");
-        for (int i = 0; i < arreglo.length; i++) {
-            System.out.print(arreglo[i]);
-            if (i < arreglo.length - 1) {
-                System.out.print(", ");
+        // Mostrar sumas por columna
+        System.out.print("Suma Col | ");
+        for (int j = 0; j < columnas; j++) {
+            int sumaColumna = 0;
+            for (int i = 0; i < filas; i++) {
+                sumaColumna += matriz[i][j];
             }
+            System.out.printf("%-6d ", sumaColumna);
         }
-        System.out.println("]\n");
+        System.out.println("|");
+        
+        System.out.println("\n---------- RESUMEN DE LA MATRIZ ----------");
+        System.out.println("Dimensiones: " + filas + " x " + columnas);
+        System.out.println("Total de elementos: " + (filas * columnas));
+        System.out.println("Suma total de todos los elementos: " + sumaTotalMatriz);
+        System.out.println("Suma por fila:");
+        for (int i = 0; i < filas; i++) {
+            System.out.println("   Fila " + i + ": " + sumaPorFila[i]);
+        }
+        System.out.println();
     }
     
     // ========== MÉTODOS DE VALIDACIÓN ==========
